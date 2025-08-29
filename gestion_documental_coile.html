@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestión Documental - Comercializadora COILE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --primary:#188b3c;
+    --accent:#e53935;
+    --bg:#f7faf9;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+  header{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1rem 1rem 0}
+  header img{height:64px;object-fit:contain}
+  h1,h2,h3{margin:.25rem 0}
+  h1{font-size:1.6rem;letter-spacing:.4px}
+  h3{font-weight:600;color:var(--muted)}
+  .wrap{max-width:1100px;margin:0 auto;padding:1rem;}
+  .grid{display:grid;grid-template-columns:1fr;gap:1rem}
+  @media(min-width:960px){.grid{grid-template-columns:1.1fr .9fr}}
+  .card{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1rem 1.25rem;box-shadow:0 2px 6px rgba(16,24,40,.05)}
+  .card h2{font-size:1.1rem;margin-bottom:.5rem;color:#0f172a}
+  label{font-size:.9rem;color:#334155;margin-top:.5rem;display:block}
+  input,select,textarea,button{width:100%;padding:.6rem .7rem;border:1px solid #d1d5db;border-radius:10px;font-size:.95rem}
+  textarea{min-height:72px;resize:vertical}
+  button.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;cursor:pointer}
+  button.ghost{background:#fff;color:#0f172a;cursor:pointer}
+  button.warn{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}
+  .row{display:flex;gap:.6rem;align-items:center}
+  .row > *{flex:1}
+  .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+  table{width:100%;border-collapse:collapse;margin-top:.5rem}
+  th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e5e7eb;font-size:.95rem}
+  thead th{background:#f3f4f6}
+  .actions button{width:auto;padding:.4rem .6rem;border-radius:8px;border:1px solid #e5e7eb}
+  .muted{color:var(--muted)}
+  .small{font-size:.85rem}
+  .right{text-align:right}
+  .center{text-align:center}
+  .printable-logo{height:48px}
+  @media print {
+    .no-print{display:none !important}
+    body{background:#fff}
+    .card, .wrap, .grid{box-shadow:none;border:none}
+    table, th, td{border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/webp;base64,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" alt="Comercializadora COILE">
+  <h1>ACTA DE ENTREGA</h1>
+  <h3>COMERCIALIZADORA COILE S.A · AGENCIA SANTA ROSA</h3>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Formulario de Acta</h2>
+      <div class="row">
+        <div>
+          <label>N° Acta</label>
+          <input id="numeroActa" readonly>
+        </div>
+        <div>
+          <label>Fecha</label>
+          <input id="fecha" readonly>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Código Cliente</label>
+          <input id="codigoCliente" placeholder="Ej. C123">
+        </div>
+        <div>
+          <label>Nombre Cliente</label>
+          <input id="nombreCliente" placeholder="Nombre completo">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Cédula / RUC</label>
+          <input id="cedula" placeholder="Cédula o RUC">
+        </div>
+        <div>
+          <label>Vendedor (código - nombre)</label>
+          <select id="vendedor"></select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Producto</label>
+          <select id="producto"></select>
+        </div>
+        <div>
+          <label>Cantidad</label>
+          <input type="number" id="cantidad" min="1" value="1">
+        </div>
+      </div>
+      <label>Descripción</label>
+      <textarea id="descripcion" placeholder="Detalle del producto, observaciones…"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Entregado por</label>
+          <input value="Comercializadora COILE S.A" readonly>
+        </div>
+        <div>
+          <label>Recibido por</label>
+          <input id="recibidoPor" placeholder="Se autocompleta con el cliente" onfocus="if(!this.value) this.value=document.getElementById('nombreCliente').value">
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" onclick="guardarActa()">Guardar Acta</button>
+        <button class="ghost" onclick="imprimirActaActual()">Imprimir Acta</button>
+        <span class="muted small">Los datos se guardan en este navegador (localStorage).</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Módulo de Inventario</h2>
+      <div class="row">
+        <input id="nuevoProducto" placeholder="Nombre del producto">
+        <input id="stockInicial" type="number" min="0" placeholder="Stock inicial">
+      </div>
+      <div class="toolbar">
+        <button class="ghost" onclick="agregarProducto()">Agregar/Actualizar Producto</button>
+      </div>
+      <table id="tablaInventario">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th class="right">Stock Inicial</th>
+            <th class="right">Entradas</th>
+            <th class="right">Salidas</th>
+            <th class="right">Stock Actual</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="small muted">Al guardar/editar/eliminar actas, las salidas se recalculan automáticamente.</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Reporte General de Actas</h2>
+    <div class="row">
+      <select id="filtroVendedor"></select>
+      <select id="filtroProducto"></select>
+      <input type="date" id="filtroFecha">
+    </div>
+    <div class="toolbar">
+      <button class="ghost" onclick="limpiarFiltros()">Limpiar Filtros</button>
+      <button class="ghost" onclick="imprimirLista()">Imprimir Reporte Actual</button>
+      <button class="ghost" onclick="imprimirPorProducto()">Imprimir Resumen por Producto</button>
+    </div>
+    <table id="tablaActas">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Fecha</th>
+          <th>Cliente</th>
+          <th>Vendedor</th>
+          <th>Producto</th>
+          <th class="right">Cantidad</th>
+          <th class="no-print">Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Módulo de Vendedores</h2>
+    <div class="row">
+      <input id="codVendedor" placeholder="Código (ej. V001)">
+      <input id="nomVendedor" placeholder="Nombre del vendedor">
+    </div>
+    <div class="toolbar">
+      <button class="ghost" onclick="guardarVendedor()">Agregar/Actualizar</button>
+      <button class="ghost" onclick="eliminarVendedor()">Eliminar</button>
+    </div>
+    <div class="small muted">El histórico muestra siempre el nombre vigente del vendedor según su código.</div>
+    <table id="tablaVendedores">
+      <thead><tr><th>Código</th><th>Nombre</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+// ---- Estado persistente ----
+const LS_ACTAS = 'coile_actas_v2';
+const LS_INV = 'coile_inventario_v2';
+const LS_VEND = 'coile_vendedores_v2';
+
+let actas = JSON.parse(localStorage.getItem(LS_ACTAS) || '[]');
+let inventario = JSON.parse(localStorage.getItem(LS_INV) || '[]');
+let vendedores = JSON.parse(localStorage.getItem(LS_VEND) || '[]');
+
+// Datos iniciales si vacío
+if (vendedores.length === 0) { vendedores = [
+  {codigo:'V001', nombre:'Carlos Pérez'},
+  {codigo:'V002', nombre:'María López'}
+]; saveVendedores(); }
+if (inventario.length === 0) { inventario = [
+  {producto:'Arroz 25kg', stockInicial:100, entradas:0},
+  {producto:'Azúcar 50kg', stockInicial:50, entradas:0}
+]; saveInventario(); }
+
+let editIndex = null; // índice del acta que se está editando (mantiene número)
+
+// ---- Utilidades ----
+function todayStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+}
+function numeroActaFor(i) {
+  return `ACTA-${String(i+1).padStart(3,'0')}`;
+}
+function getVendedorLabel(codigo) {
+  const v = vendedores.find(x=>x.codigo===codigo);
+  return v ? `${codigo} - ${v.nombre}` : codigo;
+}
+function saveActas() { localStorage.setItem(LS_ACTAS, JSON.stringify(actas)); }
+function saveInventario() { localStorage.setItem(LS_INV, JSON.stringify(inventario)); }
+function saveVendedores() { localStorage.setItem(LS_VEND, JSON.stringify(vendedores)); }
+
+// Recalcular salidas inventario según actas actuales
+function recomputeInventario() {
+  inventario.forEach(p => p.salidas = 0);
+  actas.forEach(a => {
+    const it = inventario.find(p=>p.producto===a.producto);
+    if (it) it.salidas = (it.salidas||0) + Number(a.cantidad||0);
+  });
+  saveInventario();
+}
+
+// Resequenciar números de acta tras eliminación
+function resecuenciarActas() {
+  actas.forEach((a, i) => a.numero = numeroActaFor(i));
+  saveActas();
+}
+
+// ---- Inicialización UI ----
+function cargarSelects() {
+  const selV = document.getElementById('vendedor');
+  const selVF = document.getElementById('filtroVendedor');
+  selV.innerHTML = '';
+  selVF.innerHTML = '<option value="">Todos los vendedores</option>';
+  vendedores.forEach(v => { 
+    const o = new Option(`${v.codigo} - ${v.nombre}`, v.codigo);
+    selV.add(o);
+    selVF.add(new Option(`${v.codigo} - ${v.nombre}`, v.codigo));
+  });
+
+  const selP = document.getElementById('producto');
+  const selPF = document.getElementById('filtroProducto');
+  selP.innerHTML = '';
+  selPF.innerHTML = '<option value="">Todos los productos</option>';
+  inventario.forEach(p => {
+    selP.add(new Option(p.producto, p.producto));
+    selPF.add(new Option(p.producto, p.producto));
+  });
+}
+function resetForm() {
+  editIndex = null;
+  document.getElementById('numeroActa').value = numeroActaFor(actas.length);
+  document.getElementById('fecha').value = todayStr();
+  ['codigoCliente','nombreCliente','cedula','descripcion','recibidoPor'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cantidad').value = 1;
+}
+function renderInventario() {
+  const tb = document.querySelector('#tablaInventario tbody');
+  tb.innerHTML = '';
+  inventario.forEach(p => {
+    const entradas = Number(p.entradas||0);
+    const salidas = Number(p.salidas||0);
+    const actual = Number(p.stockInicial||0) + entradas - salidas;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.producto}</td>
+      <td class="right">${Number(p.stockInicial||0)}</td>
+      <td class="right">${entradas}</td>
+      <td class="right">${salidas}</td>
+      <td class="right"><b>${actual}</b></td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderActas() {
+  const fv = document.getElementById('filtroVendedor').value;
+  const fp = document.getElementById('filtroProducto').value;
+  const ff = document.getElementById('filtroFecha').value; // yyyy-mm-dd
+
+  const tb = document.querySelector('#tablaActas tbody');
+  tb.innerHTML = '';
+
+  actas.forEach((a,i)=>{
+    const fechaISO = a.fecha.split('/').reverse().join('-'); // dd/mm/yyyy -> yyyy-mm-dd
+    const ok = (!fv || a.vendedor===fv) && (!fp || a.producto===fp) && (!ff || fechaISO===ff);
+    if (!ok) return;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${a.numero}</td>
+      <td>${a.fecha}</td>
+      <td>${a.nombreCliente} <span class="muted small">(${a.codigoCliente})</span></td>
+      <td>${getVendedorLabel(a.vendedor)}</td>
+      <td>${a.producto}</td>
+      <td class="right">${a.cantidad}</td>
+      <td class="actions no-print">
+        <button onclick="imprimirActa(${i})">🖨️</button>
+        <button onclick="editarActa(${i})">✏️</button>
+        <button class="warn" onclick="eliminarActa(${i})">🗑️</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderVendedores() {
+  const tb = document.querySelector('#tablaVendedores tbody');
+  tb.innerHTML = '';
+  vendedores.forEach(v=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${v.codigo}</td><td>${v.nombre}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// ---- Acciones ----
+function guardarActa() {
+  const acta = {
+    numero: editIndex==null ? numeroActaFor(actas.length) : actas[editIndex].numero,
+    fecha: document.getElementById('fecha').value,
+    codigoCliente: document.getElementById('codigoCliente').value.trim(),
+    nombreCliente: document.getElementById('nombreCliente').value.trim(),
+    cedula: document.getElementById('cedula').value.trim(),
+    vendedor: document.getElementById('vendedor').value,
+    producto: document.getElementById('producto').value,
+    cantidad: Number(document.getElementById('cantidad').value||0),
+    descripcion: document.getElementById('descripcion').value.trim(),
+    recibidoPor: document.getElementById('recibidoPor').value.trim() || document.getElementById('nombreCliente').value.trim()
+  };
+  if (!acta.vendedor || !acta.producto || !acta.cantidad || !acta.nombreCliente) {
+    alert('Complete vendedor, producto, cantidad y nombre del cliente.');
+    return;
+  }
+  if (editIndex==null) {
+    actas.push(acta);
+  } else {
+    actas[editIndex] = acta; // mantiene número
+  }
+  saveActas();
+  recomputeInventario();
+  cargarSelects();
+  renderInventario();
+  renderActas();
+  resetForm();
+  alert('Acta guardada.');
+}
+function editarActa(i) {
+  editIndex = i;
+  const a = actas[i];
+  document.getElementById('numeroActa').value = a.numero;
+  document.getElementById('fecha').value = a.fecha;
+  document.getElementById('codigoCliente').value = a.codigoCliente;
+  document.getElementById('nombreCliente').value = a.nombreCliente;
+  document.getElementById('cedula').value = a.cedula;
+  document.getElementById('vendedor').value = a.vendedor;
+  document.getElementById('producto').value = a.producto;
+  document.getElementById('cantidad').value = a.cantidad;
+  document.getElementById('descripcion').value = a.descripcion;
+  document.getElementById('recibidoPor').value = a.recibidoPor;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function eliminarActa(i) {
+  if (!confirm('¿Eliminar el acta '+ actas[i].numero +'?')) return;
+  actas.splice(i,1);
+  resecuenciarActas();
+  recomputeInventario();
+  renderActas();
+  renderInventario();
+  resetForm();
+}
+function imprimirActa(i) {
+  const a = actas[i];
+  abrirVentanaImpresion(a);
+}
+function imprimirActaActual() {
+  const idx = editIndex;
+  if (idx==null) { alert('Seleccione un acta del listado o guarde una nueva.'); return; }
+  abrirVentanaImpresion(actas[idx]);
+}
+function abrirVentanaImpresion(a) {
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset='UTF-8'>
+    <title>${a.numero} - Acta de Entrega</title>
+    <style>
+      body{font-family:Arial, sans-serif; padding:24px; color:#111827}
+      .head{display:flex;gap:16px;align-items:center;border-bottom:2px solid #e5e7eb;padding-bottom:10px;margin-bottom:14px}
+      img{height:60px}
+      h1{margin:0;font-size:22px}
+      .muted{color:#6b7280}
+      table{width:100%;border-collapse:collapse;margin-top:10px}
+      td{padding:6px;vertical-align:top}
+      .lbl{color:#374151;width:200px}
+      .val{font-weight:600}
+      .box{border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-top:8px}
+      .right{text-align:right}
+      .center{text-align:center}
+    </style></head><body>
+      <div class='head'>
+        <img src="data:image/webp;base64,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" class='printable-logo'>
+        <div>
+          <h1>ACTA DE ENTREGA</h1>
+          <div class='muted'>COMERCIALIZADORA COILE S.A · AGENCIA SANTA ROSA</div>
+        </div>
+        <div style='margin-left:auto;text-align:right'>
+          <div><b>${a.numero}</b></div>
+          <div class='muted'>${a.fecha}</div>
+        </div>
+      </div>
+
+      <table>
+        <tr><td class='lbl'>Cliente</td><td class='val'>${a.nombreCliente} (${a.codigoCliente})</td></tr>
+        <tr><td class='lbl'>Cédula / RUC</td><td class='val'>${a.cedula}</td></tr>
+        <tr><td class='lbl'>Vendedor</td><td class='val'>${getVendedorLabel(a.vendedor)}</td></tr>
+      </table>
+
+      <div class='box'>
+        <b>Detalle:</b><br>
+        Producto: ${a.producto}<br>
+        Cantidad: ${a.cantidad}<br>
+        Descripción: ${a.descripcion||'-'}
+      </div>
+
+      <table style='margin-top:20px'>
+        <tr>
+          <td class='center'>
+            <div class='muted'>Entregado por</div>
+            <div><b>Comercializadora COILE S.A</b></div>
+          </td>
+          <td class='center'>
+            <div class='muted'>Recibido por</div>
+            <div><b>${a.recibidoPor}</b></div>
+          </td>
+        </tr>
+      </table>
+
+      <script>window.print()</script>
+    </body></html>`);
+  w.document.close();
+}
+
+// Filtros & Reportes
+function limpiarFiltros(){ 
+  document.getElementById('filtroVendedor').value='';
+  document.getElementById('filtroProducto').value='';
+  document.getElementById('filtroFecha').value='';
+  renderActas();
+}
+function imprimirLista(){
+  const html = document.querySelector('#tablaActas').outerHTML;
+  const w = window.open('','_blank');
+  w.document.write('<html><head><meta charset="UTF-8"><title>Reporte de Actas</title></head><body>');
+  w.document.write('<h3>Reporte General</h3>');
+  w.document.write(html);
+  w.document.write('<script>window.print()</script>');
+  w.document.write('</body></html>');
+  w.document.close();
+}
+function imprimirPorProducto(){
+  // resumen por producto del listado actual (respetando filtros)
+  const fv = document.getElementById('filtroVendedor').value;
+  const fp = document.getElementById('filtroProducto').value;
+  const ff = document.getElementById('filtroFecha').value;
+  const mapa = {}
+  actas.forEach(a=>{ 
+    const fechaISO = a.fecha.split('/').reverse().join('-');
+    const ok = (!fv || a.vendedor===fv) && (!fp || a.producto===fp) && (!ff || fechaISO===ff);
+    if (!ok) return;
+    mapa[a.producto] = (mapa[a.producto]||0) + Number(a.cantidad||0);
+  });
+  let html = '<table border="1" cellspacing="0" cellpadding="6"><thead><tr><th>Producto</th><th>Cantidad Total</th></tr></thead><tbody>';
+  Object.keys(mapa).forEach(p=>{ html += `<tr><td>${p}</td><td style="text-align:right">${mapa[p]}</td></tr>`; });
+  html += '</tbody></table>';
+  const w = window.open('','_blank');
+  w.document.write('<html><head><meta charset="UTF-8"><title>Reporte por Producto</title></head><body>');
+  w.document.write('<h3>Resumen por Producto</h3>');
+  w.document.write(html);
+  w.document.write('<script>window.print()</script>');
+  w.document.write('</body></html>');
+  w.document.close();
+}
+
+// Inventario
+function agregarProducto(){
+  const nombre = document.getElementById('nuevoProducto').value.trim();
+  const stockIni = Number(document.getElementById('stockInicial').value||0);
+  if (!nombre) { alert('Ingrese el nombre del producto.'); return; }
+  let p = inventario.find(x=>x.producto===nombre);
+  if (!p){
+    p = {producto:nombre, stockInicial:stockIni, entradas:0};
+    inventario.push(p);
+  } else {
+    p.stockInicial = stockIni; // actualizar
+  }
+  saveInventario();
+  recomputeInventario();
+  cargarSelects();
+  renderInventario();
+  document.getElementById('nuevoProducto').value='';
+  document.getElementById('stockInicial').value='';
+}
+
+// Vendedores
+function guardarVendedor(){
+  const codigo = document.getElementById('codVendedor').value.trim();
+  const nombre = document.getElementById('nomVendedor').value.trim();
+  if (!codigo || !nombre) { alert('Ingrese código y nombre.'); return; }
+  let v = vendedores.find(x=>x.codigo===codigo);
+  if (!v){ vendedores.push({codigo, nombre}); } else { v.nombre = nombre; }
+  saveVendedores();
+  cargarSelects();
+  renderVendedores();
+  renderActas(); // refresca nombres en histórico
+  document.getElementById('codVendedor').value='';
+  document.getElementById('nomVendedor').value='';
+}
+function eliminarVendedor(){
+  const codigo = document.getElementById('codVendedor').value.trim();
+  if (!codigo) { alert('Ingrese el código a eliminar.'); return; }
+  const idx = vendedores.findIndex(x=>x.codigo===codigo);
+  if (idx<0){ alert('No existe ese código.'); return; }
+  if (!confirm('¿Eliminar vendedor '+codigo+'? Las actas conservarán el código.')) return;
+  vendedores.splice(idx,1);
+  saveVendedores();
+  cargarSelects();
+  renderVendedores();
+  renderActas();
+}
+
+// ---- Carga inicial ----
+function init(){
+  // Asegurar campos base
+  document.getElementById('fecha').value = todayStr();
+  document.getElementById('numeroActa').value = numeroActaFor(actas.length);
+  cargarSelects();
+  recomputeInventario();
+  renderInventario();
+  renderActas();
+  renderVendedores();
+}
+init();
+</script>
+</body>
+</html>
